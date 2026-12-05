@@ -110,3 +110,21 @@ Manter identidade e tratamento de cada vaso; congelar calibração, parâmetros 
 
 
 **Estado em 01/11/2026:** bancada em diagnóstico com sensores e LED em uma saída BD135; não há ciclo físico de irrigação validado. INA3221 possui três canais, mas a correspondência canal/ramo ainda precisa de conferência. Não atribuir canais pela ordem dos GPIOs. A janela original de 01/11 a 01/12 deve ser replanejada após preparo; manter 30 dias completos. Leituras do sketch de bancada não são dados do ensaio.
+
+## Encerramento (05/12/2026)
+
+Janela encerrada em 05/12 00:00 (16/11 20:40 → 05/12 00:00, ~18 dias). Relatório gerado com `tools/experiment_analysis.py --as-of 2026-12-05T00:00:00-03:00`: [relatorio-final-2026-12-05.json](evidencias/relatorio-final-2026-12-05.json). Backup do banco com restauração verificada: `.local/backups/irrigation-20261205T110023Z-4eaad52a.dump` (sha256 `8cebf987…ed96a`, não versionado). Estatística descritiva, n=1 por tratamento; metades e período pós-modelo não são réplicas.
+
+| Janela total | T1 (horário) | T2 (histerese) | T3 (previsão) |
+|---|---|---|---|
+| Ciclos concluídos / falhos após ligar a bomba | 1 / 2 | 4 / 0 | 5 / 1 |
+| Água pela dose calibrada (mL) | 50–150 | 200 | 250–300 |
+| Água pela balança, só ciclos medidos (mL) | 46,6 (1) | 167,4 (4) | 132,2 (5) |
+| Cobertura de leituras válidas | 91 % | 92 % | 87 % |
+| Leituras válidas dentro de 55–75 | 0,05 % | 32 % | 28 % |
+| “Economia” frente ao T1 | — | −300 % a −33 % | −500 % a −67 % |
+
+- A “economia” negativa não indica que T2/T3 gastam mais que irrigação por horário: o T1 ficou quase todo o ensaio com índice ≥75 e a trava do limite superior bloqueou suas doses de 8 h. O T1 não funcionou como referência de consumo, e a meta >20 % não pode ser avaliada com estes dados.
+- Pós-modelo (27/11 14:39 → 05/12): T2 e T3 receberam 100 mL cada (2 ciclos). Modelo T3 `ml-417e0ba018e1c87b6575b062`: 7.927 previsões, 7.867 pares válidos, MAE 0,56 / RMSE 3,27 pontos, contra persistência (repetir a leitura atual) MAE 0,61 / RMSE 3,25. O MAE fica abaixo de 3, mas o modelo praticamente repete a leitura atual (sem ganho real sobre persistência).
+- Energia por ciclo não foi registrada pelo firmware: sem resultado de energia.
+- Desvios que limitam a interpretação: início em vasos saturados (sem regas até 22/11); poucos ciclos por tratamento; reinícios da placa nas doses do T1 (23/11 e 29/11, água entre 0 e 50 mL cada); trava do T1 em ≥75; lacuna de ~33,7 h em 01–02/12; contagem do reservatório estimada após 30/11; pesagem com deriva (apenas complementar).
